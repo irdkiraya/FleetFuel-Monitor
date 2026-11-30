@@ -5,13 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#166534" />
     <title>FleetFuel Puskesmas</title>
-    <link rel="icon" type="image/png" href="/ag-192.png" />
-    <link rel="apple-touch-icon" href="/ag-192.png" />
+    <link rel="icon" type="image/png" href="/AG%20192x192.png" />
+    <link rel="apple-touch-icon" href="/AG%20192x192.png" />
     <link rel="manifest" href="/manifest.json" />
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
   <body class="bg-green-50 text-slate-900">
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js');
+        });
+      }
+    </script>
   </body>
 </html>
