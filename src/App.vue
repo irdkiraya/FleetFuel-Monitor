@@ -3,9 +3,9 @@
     <!-- HALAMAN LOGIN -->
     <div v-if="!currentUser" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-green-950 via-green-900 to-emerald-800">
       <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-2 border-green-200/80 overflow-hidden">
-        <!-- Header Logo: Ukuran & Bingkai Seragam Kiri (Logo Puskesmas) & Kanan (Logo AG) -->
+        <!-- Header Logo: Ukuran & Bingkai Seragam Hitam Kiri (Logo Puskesmas) & Kanan (Logo AG) -->
         <div class="bg-gradient-to-r from-green-100 via-emerald-50 to-green-100 px-6 py-4 border-b border-green-200 flex items-center justify-between">
-          <div class="w-16 h-16 rounded-2xl bg-white p-1.5 shadow-md border border-green-200 flex items-center justify-center overflow-hidden transition-transform duration-200 hover:scale-105">
+          <div class="w-16 h-16 rounded-2xl bg-black p-1 shadow-md border border-green-300 flex items-center justify-center overflow-hidden transition-transform duration-200 hover:scale-105">
             <img
               v-if="leftLogoSrc"
               :src="leftLogoSrc"
@@ -13,10 +13,10 @@
               alt="Logo Puskesmas"
               class="w-full h-full object-contain"
             />
-            <span v-else class="text-xs font-extrabold text-green-700 tracking-wider">LOGO</span>
+            <span v-else class="text-xs font-extrabold text-white tracking-wider">LOGO</span>
           </div>
 
-          <div class="w-16 h-16 rounded-2xl bg-white p-1.5 shadow-md border border-green-200 flex items-center justify-center overflow-hidden transition-transform duration-200 hover:scale-105">
+          <div class="w-16 h-16 rounded-2xl bg-black p-1 shadow-md border border-green-300 flex items-center justify-center overflow-hidden transition-transform duration-200 hover:scale-105">
             <img
               v-if="rightLogoSrc"
               :src="rightLogoSrc"
@@ -24,15 +24,12 @@
               alt="Logo AG 119"
               class="w-full h-full object-contain"
             />
-            <span v-else class="text-xs font-extrabold text-green-700 tracking-wider">AG</span>
+            <span v-else class="text-xs font-extrabold text-white tracking-wider">AG</span>
           </div>
         </div>
 
         <div class="p-6 sm:p-8 bg-gradient-to-b from-white to-green-50/40">
           <div class="text-center mb-6">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-green-100 text-green-800 border border-green-300 text-xs font-extrabold mb-2">
-              🏥 PUSKESMAS FLEETFUEL MONITOR
-            </span>
             <h1 class="text-2xl font-extrabold text-green-950">Login Sistem BBM</h1>
             <p class="text-xs text-green-700/80 mt-1 font-medium">Kendali BBM Kendaraan Operasional & Ambulans</p>
           </div>
@@ -82,7 +79,7 @@
         <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
           <!-- Sisi Kiri: Logo Puskesmas Ukuran Seragam + Judul -->
           <div class="flex items-center gap-3">
-            <div v-if="leftLogoSrc" class="w-12 h-12 rounded-xl bg-white p-1 shadow-md flex items-center justify-center overflow-hidden shrink-0 transition-transform duration-200 hover:scale-105">
+            <div v-if="leftLogoSrc" class="w-12 h-12 rounded-xl bg-black p-1 shadow-md flex items-center justify-center overflow-hidden shrink-0 transition-transform duration-200 hover:scale-105">
               <img :src="leftLogoSrc" @error="handleLogoError('left')" alt="Logo Puskesmas" class="w-full h-full object-contain" />
             </div>
             <div v-else class="w-12 h-12 rounded-xl bg-green-500 flex items-center justify-center text-white text-xl shadow shrink-0">
@@ -119,7 +116,7 @@
 
           <!-- Sisi Kanan: Logo AG Ukuran Seragam + Tombol Logout -->
           <div class="flex items-center gap-3">
-            <div v-if="rightLogoSrc" class="w-12 h-12 rounded-xl bg-white p-1 shadow-md flex items-center justify-center overflow-hidden shrink-0 transition-transform duration-200 hover:scale-105">
+            <div v-if="rightLogoSrc" class="w-12 h-12 rounded-xl bg-black p-1 shadow-md flex items-center justify-center overflow-hidden shrink-0 transition-transform duration-200 hover:scale-105">
               <img :src="rightLogoSrc" @error="handleLogoError('right')" alt="Logo AG 119" class="w-full h-full object-contain" />
             </div>
             <button
@@ -600,16 +597,24 @@
 import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { fuelService } from './services/fuelService'
 
-// Sisi Kiri: /Logo | Sisi Kanan: /AG
-const logoExtensions = ['.png', '.jpg', '.jpeg', '.webp', '.PNG', '.JPG']
+// Auto-deteksi nama file logo huruf kecil (/logo) maupun huruf besar (/Logo) & (/AG, /ag)
+const leftLogoCandidates = [
+  '/logo.png', '/logo.jpg', '/logo.jpeg', '/logo.webp',
+  '/Logo.png', '/Logo.jpg', '/Logo.jpeg', '/Logo.webp', '/logo.PNG', '/Logo.PNG'
+]
+const rightLogoCandidates = [
+  '/AG.png', '/AG.jpg', '/AG.jpeg', '/AG.webp',
+  '/ag.png', '/ag.jpg', '/ag.jpeg', '/ag.webp', '/AG.PNG'
+]
+
 const leftLogoIdx = ref(0)
 const rightLogoIdx = ref(0)
 
 const leftLogoSrc = computed(() =>
-  leftLogoIdx.value < logoExtensions.length ? `/Logo${logoExtensions[leftLogoIdx.value]}` : ''
+  leftLogoIdx.value < leftLogoCandidates.length ? leftLogoCandidates[leftLogoIdx.value] : ''
 )
 const rightLogoSrc = computed(() =>
-  rightLogoIdx.value < logoExtensions.length ? `/AG${logoExtensions[rightLogoIdx.value]}` : ''
+  rightLogoIdx.value < rightLogoCandidates.length ? rightLogoCandidates[rightLogoIdx.value] : ''
 )
 
 const handleLogoError = (side) => {
