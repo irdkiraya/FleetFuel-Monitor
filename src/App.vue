@@ -3,25 +3,29 @@
     <!-- HALAMAN LOGIN -->
     <div v-if="!currentUser" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-green-950 via-green-900 to-emerald-800">
       <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border-2 border-green-200/80 overflow-hidden">
-        <!-- Header Logo: Logo Puskesmas & Logo AG Sama Besar & Dinamis -->
-        <div class="bg-gradient-to-r from-green-100 via-emerald-50 to-green-100 px-6 py-5 border-b border-green-200 flex items-center justify-between min-h-[88px]">
-          <img
-            v-if="leftLogoSrc"
-            :src="leftLogoSrc"
-            @error="handleLogoError('left')"
-            alt="Logo Puskesmas"
-            class="h-14 w-auto object-contain drop-shadow-md transition-transform duration-200 hover:scale-105"
-          />
-          <span v-else class="text-xs font-extrabold text-green-700 tracking-wider">LOGO</span>
+        <!-- Header Logo: Ukuran & Bingkai Seragam Kiri (Logo Puskesmas) & Kanan (Logo AG) -->
+        <div class="bg-gradient-to-r from-green-100 via-emerald-50 to-green-100 px-6 py-4 border-b border-green-200 flex items-center justify-between">
+          <div class="w-16 h-16 rounded-2xl bg-white p-1.5 shadow-md border border-green-200 flex items-center justify-center overflow-hidden transition-transform duration-200 hover:scale-105">
+            <img
+              v-if="leftLogoSrc"
+              :src="leftLogoSrc"
+              @error="handleLogoError('left')"
+              alt="Logo Puskesmas"
+              class="w-full h-full object-contain"
+            />
+            <span v-else class="text-xs font-extrabold text-green-700 tracking-wider">LOGO</span>
+          </div>
 
-          <img
-            v-if="rightLogoSrc"
-            :src="rightLogoSrc"
-            @error="handleLogoError('right')"
-            alt="Logo AG 119"
-            class="h-14 w-auto object-contain drop-shadow-md transition-transform duration-200 hover:scale-105"
-          />
-          <span v-else class="text-xs font-extrabold text-green-700 tracking-wider">AG</span>
+          <div class="w-16 h-16 rounded-2xl bg-white p-1.5 shadow-md border border-green-200 flex items-center justify-center overflow-hidden transition-transform duration-200 hover:scale-105">
+            <img
+              v-if="rightLogoSrc"
+              :src="rightLogoSrc"
+              @error="handleLogoError('right')"
+              alt="Logo AG 119"
+              class="w-full h-full object-contain"
+            />
+            <span v-else class="text-xs font-extrabold text-green-700 tracking-wider">AG</span>
+          </div>
         </div>
 
         <div class="p-6 sm:p-8 bg-gradient-to-b from-white to-green-50/40">
@@ -73,19 +77,15 @@
 
     <!-- APLIKASI UTAMA (SETELAH LOGIN) -->
     <div v-else>
-      <!-- Top Navbar Khas Puskesmas (Hijau Cerah & Dinamis) -->
+      <!-- Top Navbar Khas Puskesmas -->
       <header class="bg-gradient-to-r from-green-800 via-green-700 to-emerald-700 text-white shadow-lg sticky top-0 z-30 border-b border-green-600">
         <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-          <!-- Sisi Kiri: Logo Puskesmas Besar & Dinamis + Judul -->
+          <!-- Sisi Kiri: Logo Puskesmas Ukuran Seragam + Judul -->
           <div class="flex items-center gap-3">
-            <img
-              v-if="leftLogoSrc"
-              :src="leftLogoSrc"
-              @error="handleLogoError('left')"
-              alt="Logo Puskesmas"
-              class="h-12 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)] transition-transform duration-200 hover:scale-105"
-            />
-            <div v-else class="w-11 h-11 rounded-xl bg-green-500 flex items-center justify-center text-white text-xl shadow">
+            <div v-if="leftLogoSrc" class="w-12 h-12 rounded-xl bg-white p-1 shadow-md flex items-center justify-center overflow-hidden shrink-0 transition-transform duration-200 hover:scale-105">
+              <img :src="leftLogoSrc" @error="handleLogoError('left')" alt="Logo Puskesmas" class="w-full h-full object-contain" />
+            </div>
+            <div v-else class="w-12 h-12 rounded-xl bg-green-500 flex items-center justify-center text-white text-xl shadow shrink-0">
               🏥
             </div>
             <div>
@@ -117,15 +117,11 @@
             </button>
           </nav>
 
-          <!-- Sisi Kanan: Logo AG Sama Besar & Dinamis + Tombol Logout -->
+          <!-- Sisi Kanan: Logo AG Ukuran Seragam + Tombol Logout -->
           <div class="flex items-center gap-3">
-            <img
-              v-if="rightLogoSrc"
-              :src="rightLogoSrc"
-              @error="handleLogoError('right')"
-              alt="Logo AG 119"
-              class="h-12 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)] transition-transform duration-200 hover:scale-105"
-            />
+            <div v-if="rightLogoSrc" class="w-12 h-12 rounded-xl bg-white p-1 shadow-md flex items-center justify-center overflow-hidden shrink-0 transition-transform duration-200 hover:scale-105">
+              <img :src="rightLogoSrc" @error="handleLogoError('right')" alt="Logo AG 119" class="w-full h-full object-contain" />
+            </div>
             <button
               @click="handleLogout"
               class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shadow-sm"
