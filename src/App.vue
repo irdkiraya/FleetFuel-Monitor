@@ -624,6 +624,7 @@ const handleLogoError = (side) => {
 
 // Konfigurasi User & Role Otorisasi
 const USERS = [
+  { email: 'driver@puskesmas.com', password: 'D123', role: 'driver', label: 'PIC / Driver' },
   { email: 'driver@puskemas.com', password: 'D123', role: 'driver', label: 'PIC / Driver' },
   { email: 'admin@puskesmas.com', password: 'A123', role: 'admin', label: 'Administrator' }
 ]
