@@ -74,54 +74,64 @@
 
     <!-- APLIKASI UTAMA (SETELAH LOGIN) -->
     <div v-else>
-      <!-- Top Navbar Khas Puskesmas -->
+      <!-- Top Navbar Khas Puskesmas: Simetris & Presisi di HP maupun Desktop -->
       <header class="bg-gradient-to-r from-green-800 via-green-700 to-emerald-700 text-white shadow-lg sticky top-0 z-30 border-b border-green-600">
-        <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-          <!-- Sisi Kiri: Logo Puskesmas Ukuran Seragam + Judul -->
-          <div class="flex items-center gap-3">
-            <div v-if="leftLogoSrc" class="w-12 h-12 rounded-xl bg-black p-1 shadow-md flex items-center justify-center overflow-hidden shrink-0 transition-transform duration-200 hover:scale-105">
-              <img :src="leftLogoSrc" @error="handleLogoError('left')" alt="Logo Puskesmas" class="w-full h-full object-contain" />
-            </div>
-            <div v-else class="w-12 h-12 rounded-xl bg-green-500 flex items-center justify-center text-white text-xl shadow shrink-0">
-              🏥
-            </div>
-            <div>
-              <div class="font-extrabold text-base sm:text-lg leading-tight tracking-tight">
-                FleetFuel <span class="text-green-200">Puskesmas</span>
+        <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+          <!-- Baris Atas HP / Sisi Kiri-Kanan Desktop: Logo Kiri & Logo Kanan Selalu Sejajar Simetris -->
+          <div class="flex items-center justify-between md:justify-start gap-3 w-full md:w-auto">
+            <!-- Logo Kiri (Puskesmas) -->
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div v-if="leftLogoSrc" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-black p-1 shadow-md border border-green-400/30 flex items-center justify-center overflow-hidden shrink-0 transition-transform duration-200 hover:scale-105">
+                <img :src="leftLogoSrc" @error="handleLogoError('left')" alt="Logo Puskesmas" class="w-full h-full object-contain" />
               </div>
-              <div class="text-[11px] text-green-100">
-                Role: <span class="text-amber-300 font-bold uppercase">{{ currentUser.label }}</span>
+              <div v-else class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-green-500 flex items-center justify-center text-white text-xl shadow shrink-0">
+                🏥
               </div>
+
+              <div class="min-w-0">
+                <div class="font-extrabold text-base sm:text-lg leading-tight tracking-tight truncate">
+                  FleetFuel <span class="text-green-200">Puskesmas</span>
+                </div>
+                <div class="text-[11px] text-green-100 truncate">
+                  Role: <span class="text-amber-300 font-bold uppercase">{{ currentUser.label }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logo Kanan (AG) Khusus Tampilan HP agar Sejajar Simetris dengan Logo Kiri -->
+            <div v-if="rightLogoSrc" class="md:hidden w-11 h-11 rounded-xl bg-black p-1 shadow-md border border-green-400/30 flex items-center justify-center overflow-hidden shrink-0">
+              <img :src="rightLogoSrc" @error="handleLogoError('right')" alt="Logo AG 119" class="w-full h-full object-contain" />
             </div>
           </div>
 
-          <!-- Navigasi Tengah -->
-          <nav class="flex items-center bg-green-950/45 p-1 rounded-xl border border-green-400/30 backdrop-blur-sm">
-            <button
-              @click="activeTab = 'form'"
-              :class="activeTab === 'form' ? 'bg-green-500 text-white shadow-sm' : 'text-green-100 hover:text-white'"
-              class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-2"
-            >
-              <span>📷</span> Input Pengisian BBM
-            </button>
-            <button
-              v-if="currentUser.role === 'admin'"
-              @click="activeTab = 'dashboard'"
-              :class="activeTab === 'dashboard' ? 'bg-green-500 text-white shadow-sm' : 'text-green-100 hover:text-white'"
-              class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-2"
-            >
-              <span>📈</span> Dashboard Monitoring
-            </button>
-          </nav>
+          <!-- Baris Kedua HP / Tengah & Kanan Desktop: Navigasi + Logo AG Desktop + Tombol Keluar -->
+          <div class="flex items-center justify-between md:justify-end gap-2.5 w-full md:w-auto border-t border-green-600/50 pt-2 md:border-t-0 md:pt-0">
+            <nav class="flex items-center bg-green-950/45 p-1 rounded-xl border border-green-400/30 backdrop-blur-sm flex-1 md:flex-initial">
+              <button
+                @click="activeTab = 'form'"
+                :class="activeTab === 'form' ? 'bg-green-500 text-white shadow-sm' : 'text-green-100 hover:text-white'"
+                class="flex-1 md:flex-initial justify-center px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5"
+              >
+                <span>📷</span> Input Pengisian BBM
+              </button>
+              <button
+                v-if="currentUser.role === 'admin'"
+                @click="activeTab = 'dashboard'"
+                :class="activeTab === 'dashboard' ? 'bg-green-500 text-white shadow-sm' : 'text-green-100 hover:text-white'"
+                class="flex-1 md:flex-initial justify-center px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5"
+              >
+                <span>📈</span> Dashboard
+              </button>
+            </nav>
 
-          <!-- Sisi Kanan: Logo AG Ukuran Seragam + Tombol Logout -->
-          <div class="flex items-center gap-3">
-            <div v-if="rightLogoSrc" class="w-12 h-12 rounded-xl bg-black p-1 shadow-md flex items-center justify-center overflow-hidden shrink-0 transition-transform duration-200 hover:scale-105">
+            <!-- Logo Kanan (AG) Khusus Tampilan Desktop -->
+            <div v-if="rightLogoSrc" class="hidden md:flex w-12 h-12 rounded-xl bg-black p-1 shadow-md border border-green-400/30 items-center justify-center overflow-hidden shrink-0 transition-transform duration-200 hover:scale-105">
               <img :src="rightLogoSrc" @error="handleLogoError('right')" alt="Logo AG 119" class="w-full h-full object-contain" />
             </div>
+
             <button
               @click="handleLogout"
-              class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shadow-sm"
+              class="px-3.5 py-2.5 md:py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition shadow-sm shrink-0"
             >
               Keluar
             </button>
