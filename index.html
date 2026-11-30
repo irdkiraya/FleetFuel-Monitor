@@ -2,21 +2,41 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#166534" />
+    <meta name="description" content="Kendali BBM Kendaraan Operasional & Ambulans" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FleetFuel" />
+    
     <title>FleetFuel Puskesmas</title>
-    <link rel="icon" type="image/png" href="/AG%20192x192.png" />
-    <link rel="apple-touch-icon" href="/AG%20192x192.png" />
+
+    <!-- Konfigurasi Ikon Standar Browser, Android PWA, & iOS -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/ag-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/ag-512.png" />
+    <link rel="shortcut icon" href="/ag-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/ag-192.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/ag-512.png" />
+    
+    <!-- Web App Manifest -->
     <link rel="manifest" href="/manifest.json" />
+
+    <!-- Tailwind CSS CDN (Wajib ada agar tampilan tidak rusak) -->
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
-  <body class="bg-green-50 text-slate-900">
+  <body class="bg-green-50 text-slate-900 antialiased">
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
+
+    <!-- Registrasi Service Worker untuk PWA -->
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js');
+          navigator.serviceWorker
+            .register('/sw.js')
+            .then((reg) => console.log('PWA Service Worker aktif:', reg.scope))
+            .catch((err) => console.error('Gagal registrasi SW:', err));
         });
       }
     </script>
