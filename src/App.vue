@@ -5,7 +5,7 @@
       <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-emerald-100/20 overflow-hidden">
         <!-- Header Logo Kompak & Sejajar -->
         <div class="bg-emerald-50/90 px-5 py-3.5 border-b border-emerald-100 flex items-center justify-between">
-          <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-black p-1.5 shadow-sm border border-emerald-200 flex items-center justify-center overflow-hidden">
+          <div class="w-12 h-12 rounded-2xl bg-black p-1.5 shadow-sm border border-emerald-200 flex items-center justify-center overflow-hidden">
             <img v-if="leftLogoSrc" :src="leftLogoSrc" @error="handleLogoError('left')" alt="Logo Puskesmas" class="w-full h-full object-contain" />
             <span v-else class="text-[10px] font-bold text-white tracking-wider">LOGO</span>
           </div>
@@ -67,8 +67,8 @@
 
         <!-- Footer Developer Login -->
         <div class="px-5 py-2.5 bg-slate-50 border-t border-slate-100 text-center">
-          <p class="text-[11px] font-medium text-slate-400">
-            Developed by <span class="font-bold text-emerald-700">Fathin Fikry Dev</span>
+          <p class="text-[11px] font-medium text-slate-500">
+            @2026 Fathin Fikry dev All Rights reserved
           </p>
         </div>
       </div>
@@ -497,10 +497,10 @@
         </div>
       </main>
 
-      <!-- COMPACT APP FOOTER (FATHIN FIKRY DEV) -->
+      <!-- COMPACT APP FOOTER -->
       <footer class="py-1.5 px-3 text-center border-t border-slate-200/70 bg-white/70 backdrop-blur-sm">
-        <p class="text-[10px] font-medium text-slate-400">
-          FleetFuel Puskesmas • Developed by <span class="font-bold text-emerald-700">Fathin Fikry Dev</span>
+        <p class="text-[10px] font-medium text-slate-500">
+          @2026 Fathin Fikry dev All Rights reserved
         </p>
       </footer>
 
