@@ -75,12 +75,11 @@
 
     <!-- ==================== APLIKASI UTAMA (FIXED 1 FRAME LAYAR HP) ==================== -->
     <div v-else class="flex flex-col min-h-[100dvh] justify-between">
-      <!-- MODERN HERO HEADER DENGAN LOGO BESAR & JELAS -->
+      <!-- MODERN HERO HEADER DENGAN LOGO BESAR & STABIL -->
       <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white sticky top-0 z-30 shadow-md border-b border-emerald-800/80">
         <div class="max-w-6xl mx-auto px-3.5 py-3 sm:py-3.5">
-          <!-- Baris Utama Header: Logo Kiri - Judul & Identitas - Logo Kanan -->
           <div class="flex items-center justify-between gap-3">
-            <!-- Logo Kiri (Puskesmas) Diperbesar -->
+            <!-- Logo Kiri (Puskesmas Bahagia) -->
             <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-black p-1.5 border-2 border-emerald-500/40 shadow-md flex items-center justify-center overflow-hidden shrink-0">
               <img v-if="leftLogoSrc" :src="leftLogoSrc" @error="handleLogoError('left')" alt="Logo Puskesmas" class="w-full h-full object-contain" />
               <span v-else class="text-xs font-extrabold text-white tracking-wider">PKM</span>
@@ -101,14 +100,14 @@
               </p>
             </div>
 
-            <!-- Logo Kanan (AG) Diperbesar -->
+            <!-- Logo Kanan (AG) -->
             <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-black p-1.5 border-2 border-emerald-500/40 shadow-md flex items-center justify-center overflow-hidden shrink-0">
               <img v-if="rightLogoSrc" :src="rightLogoSrc" @error="handleLogoError('right')" alt="Logo AG" class="w-full h-full object-contain" />
               <span v-else class="text-xs font-extrabold text-white tracking-wider">AG</span>
             </div>
           </div>
 
-          <!-- Baris Kontrol Ringkas di Bawah Logo (GPS Status + Tab Admin + Keluar) -->
+          <!-- Baris Kontrol Ringkas di Bawah Logo -->
           <div class="mt-2.5 pt-2 border-t border-emerald-800/70 flex items-center justify-between gap-2">
             <!-- Status GPS -->
             <button
@@ -155,7 +154,7 @@
       <!-- ==================== TAB 1: SINGLE-FRAME DRIVER FORM ==================== -->
       <main v-if="activeTab === 'form'" class="flex-1 max-w-5xl w-full mx-auto px-3 py-2.5 sm:p-4 flex flex-col justify-between">
         <form @submit.prevent="handleSubmit" class="flex-1 flex flex-col lg:grid lg:grid-cols-12 gap-2.5 lg:gap-5 justify-between">
-          <!-- KARTU UTAMA INPUT (MENGISI PROPORSIONAL 1 LAYAR HP) -->
+          <!-- KARTU UTAMA INPUT -->
           <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 sm:p-5 flex-1 flex flex-col justify-between space-y-2.5">
             <!-- Header Form Ringkas -->
             <div class="flex items-center justify-between border-b border-slate-100 pb-2">
@@ -528,18 +527,19 @@
 import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { fuelService } from './services/fuelService'
 
-const leftLogoCandidates = ['/logo.png', '/logo.jpg', '/logo.jpeg', '/Logo.png', '/Logo.jpg']
-const rightLogoCandidates = ['/ag-192.png', '/AG.png', '/AG.jpg', '/ag.png']
-
-const leftLogoIdx = ref(0)
-const rightLogoIdx = ref(0)
-
-const leftLogoSrc = computed(() => (leftLogoIdx.value < leftLogoCandidates.length ? leftLogoCandidates[leftLogoIdx.value] : ''))
-const rightLogoSrc = computed(() => (rightLogoIdx.value < rightLogoCandidates.length ? rightLogoCandidates[rightLogoIdx.value] : ''))
+// Path logo stabil tanpa error-loop
+const leftLogoSrc = ref('/logo.jpg')
+const rightLogoSrc = ref('/ag-192.png')
 
 const handleLogoError = (side) => {
-  if (side === 'left') leftLogoIdx.value++
-  if (side === 'right') rightLogoIdx.value++
+  if (side === 'left' && leftLogoSrc.value === '/logo.jpg') {
+    leftLogoSrc.value = '/logo.png'
+  } else if (side === 'left') {
+    leftLogoSrc.value = ''
+  }
+  if (side === 'right') {
+    rightLogoSrc.value = ''
+  }
 }
 
 const USERS = [
