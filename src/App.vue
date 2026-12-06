@@ -4,22 +4,22 @@
     <div v-if="!currentUser" class="min-h-[100dvh] flex items-center justify-center p-3.5 bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900">
       <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-emerald-100/20 overflow-hidden">
         <!-- Header Logo Kompak & Sejajar -->
-        <div class="bg-emerald-50/90 px-5 py-3.5 border-b border-emerald-100 flex items-center justify-between">
-          <div class="w-12 h-12 rounded-2xl bg-black p-1.5 shadow-sm border border-emerald-200 flex items-center justify-center overflow-hidden">
+        <div class="bg-emerald-50/90 px-5 py-4 border-b border-emerald-100 flex items-center justify-between">
+          <div class="w-14 h-14 rounded-2xl bg-black p-1.5 shadow-sm border border-emerald-200 flex items-center justify-center overflow-hidden">
             <img v-if="leftLogoSrc" :src="leftLogoSrc" @error="handleLogoError('left')" alt="Logo Puskesmas" class="w-full h-full object-contain" />
-            <span v-else class="text-[10px] font-bold text-white tracking-wider">LOGO</span>
+            <span v-else class="text-[11px] font-bold text-white tracking-wider">PKM</span>
           </div>
 
           <div class="text-center px-2">
             <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold tracking-wide uppercase">
               PUSKESMAS
             </span>
-            <p class="text-[11px] font-semibold text-slate-500 mt-0.5">FleetFuel System</p>
+            <p class="text-xs font-bold text-slate-700 mt-1">FleetFuel System</p>
           </div>
 
-          <div class="w-12 h-12 rounded-2xl bg-black p-1.5 shadow-sm border border-emerald-200 flex items-center justify-center overflow-hidden">
+          <div class="w-14 h-14 rounded-2xl bg-black p-1.5 shadow-sm border border-emerald-200 flex items-center justify-center overflow-hidden">
             <img v-if="rightLogoSrc" :src="rightLogoSrc" @error="handleLogoError('right')" alt="Logo AG" class="w-full h-full object-contain" />
-            <span v-else class="text-[10px] font-bold text-white tracking-wider">AG</span>
+            <span v-else class="text-[11px] font-bold text-white tracking-wider">AG</span>
           </div>
         </div>
 
@@ -65,7 +65,6 @@
           </form>
         </div>
 
-        <!-- Footer Developer Login -->
         <div class="px-5 py-2.5 bg-slate-50 border-t border-slate-100 text-center">
           <p class="text-[11px] font-medium text-slate-500">
             @2026 Fathin Fikry dev All Rights reserved
@@ -74,113 +73,104 @@
       </div>
     </div>
 
-    <!-- ==================== APLIKASI UTAMA (1 FRAME LAYAR PENUH) ==================== -->
+    <!-- ==================== APLIKASI UTAMA (FIXED 1 FRAME LAYAR HP) ==================== -->
     <div v-else class="flex flex-col min-h-[100dvh] justify-between">
-      <!-- COMPACT STICKY APP HEADER -->
-      <header class="bg-emerald-900 text-white sticky top-0 z-30 shadow-sm border-b border-emerald-800">
-        <div class="max-w-6xl mx-auto px-3 py-1.5 flex items-center justify-between gap-2">
-          <!-- Kiri: Logo Puskesmas + Identitas Kompak -->
-          <div class="flex items-center gap-2 min-w-0">
-            <div class="w-8 h-8 rounded-xl bg-black p-1 border border-emerald-700/80 flex items-center justify-center overflow-hidden shrink-0">
-              <img v-if="leftLogoSrc" :src="leftLogoSrc" @error="handleLogoError('left')" alt="Logo" class="w-full h-full object-contain" />
-              <span v-else class="text-[9px] font-bold text-white">PKM</span>
+      <!-- MODERN HERO HEADER DENGAN LOGO BESAR & JELAS -->
+      <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white sticky top-0 z-30 shadow-md border-b border-emerald-800/80">
+        <div class="max-w-6xl mx-auto px-3.5 py-3 sm:py-3.5">
+          <!-- Baris Utama Header: Logo Kiri - Judul & Identitas - Logo Kanan -->
+          <div class="flex items-center justify-between gap-3">
+            <!-- Logo Kiri (Puskesmas) Diperbesar -->
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-black p-1.5 border-2 border-emerald-500/40 shadow-md flex items-center justify-center overflow-hidden shrink-0">
+              <img v-if="leftLogoSrc" :src="leftLogoSrc" @error="handleLogoError('left')" alt="Logo Puskesmas" class="w-full h-full object-contain" />
+              <span v-else class="text-xs font-extrabold text-white tracking-wider">PKM</span>
             </div>
-            <div class="min-w-0 leading-tight">
-              <div class="font-extrabold text-xs sm:text-sm tracking-tight truncate">
+
+            <!-- Tengah: Judul Aplikasi & Status Live -->
+            <div class="flex-1 min-w-0 text-center">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-600/40 text-[10px] font-bold tracking-wider uppercase text-amber-300 mb-1">
+                <span>{{ currentUser.label }}</span>
+                <span class="text-emerald-500">•</span>
+                <span class="text-emerald-200">{{ shortClock }}</span>
+              </div>
+              <h1 class="font-extrabold text-base sm:text-xl tracking-tight leading-tight truncate">
                 FleetFuel <span class="text-emerald-300 font-semibold">Puskesmas</span>
-              </div>
-              <div class="flex items-center gap-1 text-[10px] text-emerald-200/90 font-medium">
-                <span class="uppercase font-bold text-amber-300">{{ currentUser.label }}</span>
-                <span>•</span>
-                <span class="truncate">{{ shortClock }}</span>
-              </div>
+              </h1>
+              <p class="text-[10px] sm:text-xs text-emerald-200/80 truncate mt-0.5">
+                Kendali BBM Operasional & Ambulans
+              </p>
+            </div>
+
+            <!-- Logo Kanan (AG) Diperbesar -->
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-black p-1.5 border-2 border-emerald-500/40 shadow-md flex items-center justify-center overflow-hidden shrink-0">
+              <img v-if="rightLogoSrc" :src="rightLogoSrc" @error="handleLogoError('right')" alt="Logo AG" class="w-full h-full object-contain" />
+              <span v-else class="text-xs font-extrabold text-white tracking-wider">AG</span>
             </div>
           </div>
 
-          <!-- Tengah (Khusus Admin): Switch Tab Kompak -->
-          <nav v-if="currentUser.role === 'admin'" class="hidden sm:flex items-center bg-emerald-950/60 p-0.5 rounded-xl border border-emerald-700/60">
-            <button
-              @click="activeTab = 'form'"
-              :class="activeTab === 'form' ? 'bg-emerald-600 text-white shadow-sm' : 'text-emerald-200 hover:text-white'"
-              class="px-3 py-1 rounded-lg text-xs font-bold transition"
-            >
-              Input BBM
-            </button>
-            <button
-              @click="activeTab = 'dashboard'"
-              :class="activeTab === 'dashboard' ? 'bg-emerald-600 text-white shadow-sm' : 'text-emerald-200 hover:text-white'"
-              class="px-3 py-1 rounded-lg text-xs font-bold transition"
-            >
-              Dashboard
-            </button>
-          </nav>
-
-          <!-- Kanan: Status GPS Pill + Logo AG + Keluar -->
-          <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Baris Kontrol Ringkas di Bawah Logo (GPS Status + Tab Admin + Keluar) -->
+          <div class="mt-2.5 pt-2 border-t border-emerald-800/70 flex items-center justify-between gap-2">
+            <!-- Status GPS -->
             <button
               type="button"
               @click="refreshGPS"
-              :title="coords.lat ? `${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}` : 'Klik untuk refresh GPS'"
-              class="px-2 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 border transition"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1.5 border transition"
               :class="coords.lat
-                ? 'bg-emerald-950/70 border-emerald-600/60 text-emerald-300'
+                ? 'bg-emerald-950/80 border-emerald-500/50 text-emerald-300'
                 : 'bg-amber-500/20 border-amber-400/50 text-amber-200'"
             >
-              <span class="w-1.5 h-1.5 rounded-full" :class="coords.lat ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'"></span>
-              <span>{{ coords.lat ? 'GPS OK' : 'GPS' }}</span>
+              <span class="w-2 h-2 rounded-full" :class="coords.lat ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'"></span>
+              <span>{{ coords.lat ? 'GPS Terkunci' : 'Mencari GPS...' }}</span>
             </button>
 
-            <div v-if="rightLogoSrc" class="w-8 h-8 rounded-xl bg-black p-1 border border-emerald-700/80 flex items-center justify-center overflow-hidden shrink-0">
-              <img :src="rightLogoSrc" @error="handleLogoError('right')" alt="AG" class="w-full h-full object-contain" />
+            <!-- Switch Tab (Khusus Admin) -->
+            <div v-if="currentUser.role === 'admin'" class="flex items-center bg-emerald-950/80 p-0.5 rounded-lg border border-emerald-700/60">
+              <button
+                @click="activeTab = 'form'"
+                :class="activeTab === 'form' ? 'bg-emerald-600 text-white shadow-sm' : 'text-emerald-200 hover:text-white'"
+                class="px-2.5 py-1 rounded-md text-[11px] font-bold transition"
+              >
+                Input BBM
+              </button>
+              <button
+                @click="activeTab = 'dashboard'"
+                :class="activeTab === 'dashboard' ? 'bg-emerald-600 text-white shadow-sm' : 'text-emerald-200 hover:text-white'"
+                class="px-2.5 py-1 rounded-md text-[11px] font-bold transition"
+              >
+                Dashboard
+              </button>
             </div>
 
+            <!-- Tombol Keluar -->
             <button
               @click="handleLogout"
-              class="px-2.5 py-1.5 rounded-xl bg-rose-600/90 hover:bg-rose-600 text-white text-[10px] sm:text-xs font-bold transition"
+              class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold shadow-sm transition"
             >
               Keluar
             </button>
           </div>
         </div>
-
-        <!-- Tab Bar Mobile Khusus Admin -->
-        <div v-if="currentUser.role === 'admin'" class="sm:hidden px-3 pb-1.5 flex gap-1.5">
-          <button
-            @click="activeTab = 'form'"
-            :class="activeTab === 'form' ? 'bg-emerald-600 text-white' : 'bg-emerald-950/60 text-emerald-200'"
-            class="flex-1 py-1 rounded-lg text-[11px] font-bold transition"
-          >
-            Input Pengisian BBM
-          </button>
-          <button
-            @click="activeTab = 'dashboard'"
-            :class="activeTab === 'dashboard' ? 'bg-emerald-600 text-white' : 'bg-emerald-950/60 text-emerald-200'"
-            class="flex-1 py-1 rounded-lg text-[11px] font-bold transition"
-          >
-            Dashboard Admin
-          </button>
-        </div>
       </header>
 
       <!-- ==================== TAB 1: SINGLE-FRAME DRIVER FORM ==================== -->
-      <main v-if="activeTab === 'form'" class="flex-1 max-w-5xl w-full mx-auto px-2.5 py-2 sm:p-4 flex flex-col justify-center">
-        <form @submit.prevent="handleSubmit" class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 lg:gap-5 items-start">
-          <!-- KARTU UTAMA INPUT (DIRANCANG MUAT 1 FRAME LAYAR HP) -->
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3 sm:p-5 space-y-2.5">
-            <!-- Baris Header Form Super Ringkas -->
-            <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
+      <main v-if="activeTab === 'form'" class="flex-1 max-w-5xl w-full mx-auto px-3 py-2.5 sm:p-4 flex flex-col justify-between">
+        <form @submit.prevent="handleSubmit" class="flex-1 flex flex-col lg:grid lg:grid-cols-12 gap-2.5 lg:gap-5 justify-between">
+          <!-- KARTU UTAMA INPUT (MENGISI PROPORSIONAL 1 LAYAR HP) -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 sm:p-5 flex-1 flex flex-col justify-between space-y-2.5">
+            <!-- Header Form Ringkas -->
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
               <div>
-                <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none">
+                <h2 class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none">
                   Catat Pengisian BBM
-                </h1>
-                <p class="text-[10px] sm:text-xs text-slate-500 mt-0.5">Isi data unit & lampirkan foto struk SPBU</p>
+                </h2>
+                <p class="text-[11px] text-slate-500 mt-0.5">Isi data unit & lampirkan foto struk SPBU</p>
               </div>
-              <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
+              <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
                 Operasional
               </span>
             </div>
 
-            <!-- 1. Segmented Control: Nama PIC -->
+            <!-- 1. Nama PIC -->
             <div>
               <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">
                 1. Nama PIC / Driver <span class="text-rose-500">*</span>
@@ -194,7 +184,7 @@
                   :class="form.pic_name === pic
                     ? 'bg-white text-emerald-800 shadow-sm font-bold ring-1 ring-slate-200/80'
                     : 'text-slate-600 hover:text-slate-900 font-semibold'"
-                  class="py-1.5 px-2.5 rounded-lg text-xs transition flex items-center justify-center gap-1.5"
+                  class="py-2 px-2.5 rounded-lg text-xs transition flex items-center justify-center gap-1.5"
                 >
                   <span class="w-1.5 h-1.5 rounded-full" :class="form.pic_name === pic ? 'bg-emerald-600' : 'bg-slate-300'"></span>
                   <span>{{ pic }}</span>
@@ -202,7 +192,7 @@
               </div>
             </div>
 
-            <!-- 2. Segmented Control: Nomor Polisi + Badge Odometer Terakhir -->
+            <!-- 2. Nomor Polisi Unit -->
             <div>
               <div class="flex items-center justify-between mb-1">
                 <label class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
@@ -221,14 +211,14 @@
                   :class="form.police_number === plate
                     ? 'bg-emerald-800 text-white shadow-sm font-bold'
                     : 'text-slate-700 hover:text-slate-900 font-semibold'"
-                  class="py-1.5 px-2.5 rounded-lg text-xs tracking-wide transition flex items-center justify-center gap-1.5"
+                  class="py-2 px-2.5 rounded-lg text-xs tracking-wide transition flex items-center justify-center gap-1.5"
                 >
                   <span>{{ plate }}</span>
                 </button>
               </div>
             </div>
 
-            <!-- 3. Odometer Saat Ini + Jenis BBM (2 Kolom Sejajar) -->
+            <!-- 3. Odometer Saat Ini + Jenis BBM -->
             <div class="grid grid-cols-12 gap-2">
               <div class="col-span-7">
                 <div class="flex items-center justify-between mb-1">
@@ -273,7 +263,7 @@
               Odometer harus lebih besar dari {{ lastOdometer.toLocaleString('id-ID') }} km.
             </div>
 
-            <!-- 4. Volume Liter & Total Rupiah (2 Kolom Sejajar) -->
+            <!-- 4. Volume Liter & Total Biaya -->
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Volume (Liter)</label>
@@ -283,7 +273,7 @@
                   step="0.01"
                   inputmode="decimal"
                   placeholder="0.00"
-                  class="w-full px-3 py-1.5 sm:py-2 rounded-xl bg-slate-50 text-slate-900 border border-slate-200 text-xs sm:text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 outline-none"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-50 text-slate-900 border border-slate-200 text-xs sm:text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 outline-none"
                 />
               </div>
               <div>
@@ -293,24 +283,23 @@
                   type="number"
                   inputmode="numeric"
                   placeholder="0"
-                  class="w-full px-3 py-1.5 sm:py-2 rounded-xl bg-slate-50 text-slate-900 border border-slate-200 text-xs sm:text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 outline-none"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-50 text-slate-900 border border-slate-200 text-xs sm:text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 outline-none"
                 />
               </div>
             </div>
 
-            <!-- 5. Foto Struk SPBU (Compact Action Bar / Live Viewfinder) -->
+            <!-- 5. Foto Struk SPBU -->
             <div>
               <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">
                 4. Foto Struk SPBU + GPS <span class="text-rose-500">*</span>
               </label>
 
-              <!-- Mode Standby Kompak -->
               <div v-if="!isCameraOpen && !previewUrl" class="flex items-center gap-2 p-1.5 rounded-xl border border-dashed border-emerald-400 bg-emerald-50/60">
                 <input ref="fileInput" type="file" accept="image/*" @change="handleUploadFallback" class="hidden" />
                 <button
                   type="button"
                   @click="openLiveCamera"
-                  class="flex-1 py-2 px-3 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg shadow-sm transition flex items-center justify-center gap-1.5"
+                  class="flex-1 py-2.5 px-3 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg shadow-sm transition flex items-center justify-center gap-1.5"
                 >
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
                   <span>Ambil Foto Struk</span>
@@ -318,13 +307,13 @@
                 <button
                   type="button"
                   @click="$refs.fileInput.click()"
-                  class="py-2 px-3 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold rounded-lg transition"
+                  class="py-2.5 px-3 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold rounded-lg transition"
                 >
                   Galeri
                 </button>
               </div>
 
-              <!-- Mode Live Camera Viewfinder -->
+              <!-- Live Camera -->
               <div v-if="isCameraOpen" class="rounded-xl overflow-hidden bg-slate-950 border border-emerald-500 shadow-lg">
                 <div class="relative bg-black">
                   <video ref="videoElement" autoplay playsinline muted class="w-full max-h-52 object-cover"></video>
@@ -346,7 +335,7 @@
                 </div>
               </div>
 
-              <!-- Preview Hasil Foto Kompak -->
+              <!-- Preview Hasil Foto -->
               <div v-if="previewUrl && !isCameraOpen" class="flex items-center justify-between gap-2.5 p-1.5 bg-emerald-950 rounded-xl text-white">
                 <div class="flex items-center gap-2 min-w-0">
                   <img :src="previewUrl" alt="Struk" class="w-10 h-10 object-cover rounded-lg border border-emerald-600 shrink-0" />
@@ -361,7 +350,7 @@
               </div>
             </div>
 
-            <!-- Tombol Simpan Utama -->
+            <!-- Tombol Simpan -->
             <button
               type="submit"
               :disabled="loading || !watermarkedBlob || !form.pic_name || !form.police_number"
@@ -371,11 +360,11 @@
             </button>
           </div>
 
-          <!-- KOLOM KANAN: STATUS GPS KOMPAK DI MOBILE / PETA PENUH DI DESKTOP -->
-          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 px-3 py-2 sm:p-5 shadow-sm space-y-2.5">
+          <!-- BARIS GPS RINGKAS DI MOBILE / PETA PENUH DI DESKTOP -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 px-3.5 py-2 sm:p-5 shadow-sm space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <h2 class="text-[11px] sm:text-sm font-extrabold text-slate-900 truncate">Titik GPS SPBU</h2>
+                <h3 class="text-[11px] sm:text-sm font-extrabold text-slate-900 truncate">Titik GPS SPBU</h3>
                 <p class="text-[10px] sm:text-xs text-slate-500 truncate">
                   {{ coords.lat ? `${coords.lat.toFixed(6)}, ${coords.lng.toFixed(6)}` : 'Mengunci koordinat perangkat...' }}
                 </p>
@@ -389,7 +378,6 @@
               </button>
             </div>
 
-            <!-- Peta ditampilkan khusus di layar Desktop (lg) agar tidak memakan tinggi frame HP -->
             <div class="hidden lg:block rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
               <iframe
                 v-if="coords.lat"
@@ -498,7 +486,7 @@
       </main>
 
       <!-- COMPACT APP FOOTER -->
-      <footer class="py-1.5 px-3 text-center border-t border-slate-200/70 bg-white/70 backdrop-blur-sm">
+      <footer class="py-1.5 px-3 text-center border-t border-slate-200/70 bg-white/80 backdrop-blur-sm">
         <p class="text-[10px] font-medium text-slate-500">
           @2026 Fathin Fikry dev All Rights reserved
         </p>
