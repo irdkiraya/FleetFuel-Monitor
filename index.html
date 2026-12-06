@@ -1,42 +1,82 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" class="text-[14px] sm:text-[15px]">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#166534" />
+    <meta name="theme-color" content="#064e3b" />
     <meta name="description" content="Kendali BBM Kendaraan Operasional & Ambulans" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="FleetFuel" />
-    
+
     <title>FleetFuel Puskesmas</title>
 
-    <!-- Konfigurasi Ikon Standar Browser, Android PWA, & iOS -->
+    <!-- Ikon PWA & Shortcut -->
     <link rel="icon" type="image/png" sizes="192x192" href="/ag-192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/ag-512.png" />
     <link rel="shortcut icon" href="/ag-192.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="/ag-192.png" />
     <link rel="apple-touch-icon" sizes="512x512" href="/ag-512.png" />
-    
-    <!-- Web App Manifest -->
     <link rel="manifest" href="/manifest.json" />
 
-    <!-- Tailwind CSS CDN (Wajib ada agar tampilan tidak rusak) -->
+    <!-- Google Fonts: Plus Jakarta Sans (Modern Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN & Konfigurasi Font Sans-Serif Menyeluruh -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+              mono: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+            }
+          }
+        }
+      }
+    </script>
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        min-height: 100dvh;
+        overflow-x: hidden;
+        -webkit-text-size-adjust: 100%;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
   </head>
-  <body class="bg-green-50 text-slate-900 antialiased">
+
+  <body class="bg-slate-100 text-slate-900 antialiased selection:bg-emerald-600 selection:text-white">
     <div id="app"></div>
     <script type="module" src="/src/main.js"></script>
 
-    <!-- Registrasi Service Worker untuk PWA -->
+    <!-- Registrasi Service Worker PWA -->
     <script>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           navigator.serviceWorker
             .register('/sw.js')
-            .then((reg) => console.log('PWA Service Worker aktif:', reg.scope))
-            .catch((err) => console.error('Gagal registrasi SW:', err));
+            .then((reg) => console.log('Service Worker aktif:', reg.scope))
+            .catch((err) => console.warn('Service Worker gagal:', err));
         });
       }
     </script>
