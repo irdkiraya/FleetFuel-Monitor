@@ -3,7 +3,6 @@
     <!-- ==================== HALAMAN LOGIN MODERN (1 FRAME LAYAR) ==================== -->
     <div v-if="!currentUser" class="min-h-[100dvh] flex items-center justify-center p-3.5 bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900">
       <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-emerald-100/20 overflow-hidden">
-        <!-- Header Logo Kompak & Sejajar -->
         <div class="bg-emerald-50/90 px-5 py-4 border-b border-emerald-100 flex items-center justify-between">
           <div class="w-14 h-14 rounded-2xl bg-black p-1.5 shadow-sm border border-emerald-200 flex items-center justify-center overflow-hidden">
             <img v-if="leftLogoSrc" :src="leftLogoSrc" @error="handleLogoError('left')" alt="Logo Puskesmas" class="w-full h-full object-contain" />
@@ -77,7 +76,7 @@
     <div v-else class="flex flex-col min-h-[100dvh] justify-between">
       <!-- MODERN HERO HEADER DENGAN LOGO BESAR & STABIL -->
       <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white sticky top-0 z-30 shadow-md border-b border-emerald-800/80">
-        <div class="max-w-6xl mx-auto px-3.5 py-3 sm:py-3.5">
+        <div class="max-w-6xl mx-auto px-3.5 py-2.5 sm:py-3.5">
           <div class="flex items-center justify-between gap-3">
             <!-- Logo Kiri (Puskesmas Bahagia) -->
             <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-black p-1.5 border-2 border-emerald-500/40 shadow-md flex items-center justify-center overflow-hidden shrink-0">
@@ -87,7 +86,7 @@
 
             <!-- Tengah: Judul Aplikasi & Status Live -->
             <div class="flex-1 min-w-0 text-center">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-600/40 text-[10px] font-bold tracking-wider uppercase text-amber-300 mb-1">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-600/40 text-[10px] font-bold tracking-wider uppercase text-amber-300 mb-0.5">
                 <span>{{ currentUser.label }}</span>
                 <span class="text-emerald-500">•</span>
                 <span class="text-emerald-200">{{ shortClock }}</span>
@@ -95,7 +94,7 @@
               <h1 class="font-extrabold text-base sm:text-xl tracking-tight leading-tight truncate">
                 FleetFuel <span class="text-emerald-300 font-semibold">Puskesmas</span>
               </h1>
-              <p class="text-[10px] sm:text-xs text-emerald-200/80 truncate mt-0.5">
+              <p class="text-[10px] sm:text-xs text-emerald-200/80 truncate">
                 Kendali BBM Operasional & Ambulans
               </p>
             </div>
@@ -108,8 +107,7 @@
           </div>
 
           <!-- Baris Kontrol Ringkas di Bawah Logo -->
-          <div class="mt-2.5 pt-2 border-t border-emerald-800/70 flex items-center justify-between gap-2">
-            <!-- Status GPS -->
+          <div class="mt-2 pt-2 border-t border-emerald-800/70 flex items-center justify-between gap-2">
             <button
               type="button"
               @click="refreshGPS"
@@ -122,7 +120,6 @@
               <span>{{ coords.lat ? 'GPS Terkunci' : 'Mencari GPS...' }}</span>
             </button>
 
-            <!-- Switch Tab (Khusus Admin) -->
             <div v-if="currentUser.role === 'admin'" class="flex items-center bg-emerald-950/80 p-0.5 rounded-lg border border-emerald-700/60">
               <button
                 @click="activeTab = 'form'"
@@ -140,7 +137,6 @@
               </button>
             </div>
 
-            <!-- Tombol Keluar -->
             <button
               @click="handleLogout"
               class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold shadow-sm transition"
@@ -151,21 +147,24 @@
         </div>
       </header>
 
-      <!-- ==================== TAB 1: SINGLE-FRAME DRIVER FORM ==================== -->
-      <main v-if="activeTab === 'form'" class="flex-1 max-w-5xl w-full mx-auto px-3 py-2.5 sm:p-4 flex flex-col justify-between">
-        <form @submit.prevent="handleSubmit" class="flex-1 flex flex-col lg:grid lg:grid-cols-12 gap-2.5 lg:gap-5 justify-between">
+      <!-- ==================== TAB 1: SINGLE-FRAME DRIVER FORM (AUTO-OCR) ==================== -->
+      <main v-if="activeTab === 'form'" class="flex-1 max-w-5xl w-full mx-auto px-3 py-2 sm:p-4 flex flex-col justify-between">
+        <form @submit.prevent="handleSubmit" class="flex-1 flex flex-col lg:grid lg:grid-cols-12 gap-2 lg:gap-5 justify-between">
           <!-- KARTU UTAMA INPUT -->
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 sm:p-5 flex-1 flex flex-col justify-between space-y-2.5">
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3 sm:p-5 flex-1 flex flex-col justify-between space-y-2">
             <!-- Header Form Ringkas -->
-            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
               <div>
                 <h2 class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none">
                   Catat Pengisian BBM
                 </h2>
-                <p class="text-[11px] text-slate-500 mt-0.5">Isi data unit & lampirkan foto struk SPBU</p>
+                <p class="text-[10px] sm:text-xs text-slate-500 mt-0.5">Foto odometer & struk otomatis mengisi angka</p>
               </div>
-              <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
-                Operasional
+              <span v-if="scanStatus" class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold animate-pulse">
+                {{ scanStatus }}
+              </span>
+              <span v-else class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">
+                Auto-OCR
               </span>
             </div>
 
@@ -183,7 +182,7 @@
                   :class="form.pic_name === pic
                     ? 'bg-white text-emerald-800 shadow-sm font-bold ring-1 ring-slate-200/80'
                     : 'text-slate-600 hover:text-slate-900 font-semibold'"
-                  class="py-2 px-2.5 rounded-lg text-xs transition flex items-center justify-center gap-1.5"
+                  class="py-1.5 px-2.5 rounded-lg text-xs transition flex items-center justify-center gap-1.5"
                 >
                   <span class="w-1.5 h-1.5 rounded-full" :class="form.pic_name === pic ? 'bg-emerald-600' : 'bg-slate-300'"></span>
                   <span>{{ pic }}</span>
@@ -210,14 +209,14 @@
                   :class="form.police_number === plate
                     ? 'bg-emerald-800 text-white shadow-sm font-bold'
                     : 'text-slate-700 hover:text-slate-900 font-semibold'"
-                  class="py-2 px-2.5 rounded-lg text-xs tracking-wide transition flex items-center justify-center gap-1.5"
+                  class="py-1.5 px-2.5 rounded-lg text-xs tracking-wide transition flex items-center justify-center gap-1.5"
                 >
                   <span>{{ plate }}</span>
                 </button>
               </div>
             </div>
 
-            <!-- 3. Odometer Saat Ini + Jenis BBM -->
+            <!-- 3. Odometer Kini (Auto-Scan Kamera/Galeri) + Jenis BBM -->
             <div class="grid grid-cols-12 gap-2">
               <div class="col-span-7">
                 <div class="flex items-center justify-between mb-1">
@@ -228,17 +227,37 @@
                     +{{ tripDistance.toLocaleString('id-ID') }} km
                   </span>
                 </div>
-                <div class="relative">
-                  <input
-                    v-model.number="form.odometer_current"
-                    type="number"
-                    inputmode="numeric"
-                    required
-                    :min="lastOdometer || 0"
-                    placeholder="Contoh: 45210"
-                    class="w-full pl-3 pr-9 py-2 rounded-xl bg-slate-50 text-slate-900 border border-slate-200 text-xs sm:text-sm font-bold focus:bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 outline-none"
-                  />
-                  <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-400">KM</span>
+                <div class="flex items-center gap-1">
+                  <div class="relative flex-1">
+                    <input
+                      v-model.number="form.odometer_current"
+                      type="number"
+                      inputmode="numeric"
+                      required
+                      :min="lastOdometer || 0"
+                      placeholder="Auto / ketik KM"
+                      class="w-full pl-2.5 pr-7 py-2 rounded-xl bg-slate-50 text-slate-900 border border-slate-200 text-xs sm:text-sm font-bold focus:bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 outline-none"
+                    />
+                    <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[9px] font-bold text-slate-400">KM</span>
+                  </div>
+                  <!-- Tombol Foto / Upload Odometer -->
+                  <input ref="odoFileInput" type="file" accept="image/*" @change="handleOdoUploadFallback" class="hidden" />
+                  <button
+                    type="button"
+                    @click="openLiveCamera('odometer')"
+                    title="Foto Speedometer / Odometer"
+                    class="p-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm transition shrink-0"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+                  </button>
+                  <button
+                    type="button"
+                    @click="$refs.odoFileInput.click()"
+                    title="Upload Foto Odometer dari Galeri"
+                    class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition shrink-0"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                  </button>
                 </div>
               </div>
 
@@ -258,11 +277,27 @@
               </div>
             </div>
 
+            <!-- Badge Mini Preview Foto Odometer jika sudah diambil -->
+            <div v-if="odoPreviewUrl" class="flex items-center justify-between gap-2 px-2.5 py-1 bg-slate-900 rounded-xl text-white">
+              <div class="flex items-center gap-2 min-w-0">
+                <img :src="odoPreviewUrl" alt="Odometer" class="w-8 h-8 object-cover rounded-lg border border-emerald-500 shrink-0" />
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold text-emerald-300 truncate">
+                    Foto Odometer Terlampir {{ form.odometer_current ? `(${Number(form.odometer_current).toLocaleString('id-ID')} km)` : '' }}
+                  </div>
+                  <div class="text-[9px] text-slate-300 truncate">Angka otomatis terbaca & dapat dikoreksi manual</div>
+                </div>
+              </div>
+              <button type="button" @click="openLiveCamera('odometer')" class="px-2 py-1 rounded-md bg-white/10 text-amber-300 text-[10px] font-bold shrink-0">
+                Foto Ulang
+              </button>
+            </div>
+
             <div v-if="form.odometer_current && lastOdometer > 0 && form.odometer_current <= lastOdometer" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-[10px] font-semibold text-rose-600">
               Odometer harus lebih besar dari {{ lastOdometer.toLocaleString('id-ID') }} km.
             </div>
 
-            <!-- 4. Volume Liter & Total Biaya -->
+            <!-- 4. Volume Liter & Total Biaya (Auto-Terisi dari Foto Struk) -->
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Volume (Liter)</label>
@@ -272,7 +307,7 @@
                   step="0.01"
                   inputmode="decimal"
                   placeholder="0.00"
-                  class="w-full px-3 py-2 rounded-xl bg-slate-50 text-slate-900 border border-slate-200 text-xs sm:text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 outline-none"
+                  class="w-full px-3 py-1.5 sm:py-2 rounded-xl bg-slate-50 text-slate-900 border border-slate-200 text-xs sm:text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 outline-none"
                 />
               </div>
               <div>
@@ -282,12 +317,12 @@
                   type="number"
                   inputmode="numeric"
                   placeholder="0"
-                  class="w-full px-3 py-2 rounded-xl bg-slate-50 text-slate-900 border border-slate-200 text-xs sm:text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 outline-none"
+                  class="w-full px-3 py-1.5 sm:py-2 rounded-xl bg-slate-50 text-slate-900 border border-slate-200 text-xs sm:text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-600 outline-none"
                 />
               </div>
             </div>
 
-            <!-- 5. Foto Struk SPBU -->
+            <!-- 5. Foto Struk SPBU (Auto-Scan Jenis BBM, Liter, Biaya) -->
             <div>
               <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">
                 4. Foto Struk SPBU + GPS <span class="text-rose-500">*</span>
@@ -297,8 +332,8 @@
                 <input ref="fileInput" type="file" accept="image/*" @change="handleUploadFallback" class="hidden" />
                 <button
                   type="button"
-                  @click="openLiveCamera"
-                  class="flex-1 py-2.5 px-3 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg shadow-sm transition flex items-center justify-center gap-1.5"
+                  @click="openLiveCamera('receipt')"
+                  class="flex-1 py-2 px-3 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-lg shadow-sm transition flex items-center justify-center gap-1.5"
                 >
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
                   <span>Ambil Foto Struk</span>
@@ -306,44 +341,51 @@
                 <button
                   type="button"
                   @click="$refs.fileInput.click()"
-                  class="py-2.5 px-3 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold rounded-lg transition"
+                  class="py-2 px-3 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold rounded-lg transition"
                 >
                   Galeri
                 </button>
               </div>
 
-              <!-- Live Camera -->
+              <!-- Live Camera Shared (Untuk Odometer maupun Struk SPBU) -->
               <div v-if="isCameraOpen" class="rounded-xl overflow-hidden bg-slate-950 border border-emerald-500 shadow-lg">
                 <div class="relative bg-black">
                   <video ref="videoElement" autoplay playsinline muted class="w-full max-h-52 object-cover"></video>
-                  <div class="absolute bottom-2 left-2 right-2 bg-slate-900/90 backdrop-blur-md border border-emerald-500/40 rounded-lg p-2 text-white flex items-center gap-2">
-                    <div class="w-10 h-10 rounded-md overflow-hidden border border-emerald-400/50 shrink-0 bg-slate-800">
+                  <!-- Guide Box Fokus Angka -->
+                  <div class="absolute inset-x-6 top-6 bottom-16 border-2 border-dashed border-amber-400/80 rounded-xl pointer-events-none flex items-start justify-center pt-1">
+                    <span class="px-2 py-0.5 rounded bg-slate-950/80 text-[10px] font-bold text-amber-300">
+                      {{ cameraTarget === 'odometer' ? 'Arahkan kotak ke angka Kilometer Odometer' : 'Arahkan kotak ke rincian Liter & Total Struk' }}
+                    </span>
+                  </div>
+                  <div class="absolute bottom-2 left-2 right-2 bg-slate-900/90 backdrop-blur-md border border-emerald-500/40 rounded-lg p-1.5 text-white flex items-center gap-2">
+                    <div class="w-9 h-9 rounded-md overflow-hidden border border-emerald-400/50 shrink-0 bg-slate-800">
                       <img v-if="staticMapPreviewUrl" :src="staticMapPreviewUrl" alt="Map" class="w-full h-full object-cover" />
                     </div>
                     <div class="text-[10px] leading-tight space-y-0.5 overflow-hidden">
                       <div class="text-emerald-300 font-bold truncate">{{ form.police_number }} • {{ form.pic_name }}</div>
-                      <div class="text-white font-semibold">KM: {{ form.odometer_current || '-' }} • {{ shortClock }}</div>
                       <div class="text-amber-300 truncate">{{ coords.lat ? `${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}` : 'Mencari GPS...' }}</div>
                     </div>
                   </div>
                 </div>
                 <div class="p-2 bg-slate-900 flex items-center justify-between gap-2">
                   <button type="button" @click="closeLiveCamera" class="px-3 py-1.5 rounded-lg bg-slate-700 text-white text-xs font-semibold">Batal</button>
-                  <button type="button" @click="captureFromLiveCamera" class="px-4 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs">Jepret Struk</button>
+                  <button type="button" @click="captureFromLiveCamera" class="px-4 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs">
+                    {{ cameraTarget === 'odometer' ? 'Jepret Odometer' : 'Jepret Struk' }}
+                  </button>
                   <button type="button" @click="switchCameraFacing" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-200 text-xs font-semibold">Putar</button>
                 </div>
               </div>
 
-              <!-- Preview Hasil Foto -->
+              <!-- Preview Hasil Foto Struk -->
               <div v-if="previewUrl && !isCameraOpen" class="flex items-center justify-between gap-2.5 p-1.5 bg-emerald-950 rounded-xl text-white">
                 <div class="flex items-center gap-2 min-w-0">
                   <img :src="previewUrl" alt="Struk" class="w-10 h-10 object-cover rounded-lg border border-emerald-600 shrink-0" />
                   <div class="min-w-0">
                     <div class="text-xs font-bold text-emerald-300 truncate">Struk & Geotag Siap</div>
-                    <div class="text-[10px] text-slate-300 truncate">Foto telah dikunci dengan GPS</div>
+                    <div class="text-[10px] text-slate-300 truncate">Cek kembali angka BBM sebelum simpan</div>
                   </div>
                 </div>
-                <button type="button" @click="openLiveCamera" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-amber-300 text-[10px] font-bold shrink-0">
+                <button type="button" @click="openLiveCamera('receipt')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-amber-300 text-[10px] font-bold shrink-0">
                   Ulangi
                 </button>
               </div>
@@ -352,10 +394,10 @@
             <!-- Tombol Simpan -->
             <button
               type="submit"
-              :disabled="loading || !watermarkedBlob || !form.pic_name || !form.police_number"
+              :disabled="loading || isScanning || !watermarkedBlob || !form.pic_name || !form.police_number"
               class="w-full py-2.5 bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-bold rounded-xl shadow-sm transition text-xs sm:text-sm"
             >
-              {{ loading ? 'Menyimpan Data...' : 'Simpan Data Pengisian BBM' }}
+              {{ loading ? 'Menyimpan Data...' : isScanning ? 'Membaca Angka Foto...' : 'Simpan Data Pengisian BBM' }}
             </button>
           </div>
 
@@ -491,18 +533,18 @@
         </p>
       </footer>
 
-      <!-- MODAL PREVIEW STRUK (ADMIN) -->
+      <!-- MODAL PREVIEW STRUK & ODOMETER (ADMIN) -->
       <div v-if="selectedReceiptModal" class="fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4" @click.self="selectedReceiptModal = null">
         <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
           <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
             <div>
-              <h3 class="font-bold text-slate-900 text-sm">Struk {{ selectedReceiptModal.police_number }}</h3>
+              <h3 class="font-bold text-slate-900 text-sm">Bukti {{ selectedReceiptModal.police_number }}</h3>
               <p class="text-[11px] text-slate-500">{{ selectedReceiptModal.pic_name }} • {{ formatDate(selectedReceiptModal.created_at) }}</p>
             </div>
             <button @click="selectedReceiptModal = null" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">✕</button>
           </div>
           <div class="p-3 bg-slate-900 flex justify-center">
-            <img :src="selectedReceiptModal.receipt_url" alt="Struk" class="max-h-80 object-contain rounded-lg" />
+            <img :src="selectedReceiptModal.receipt_url" alt="Struk" class="max-h-96 object-contain rounded-lg" />
           </div>
           <div class="px-4 py-2.5 bg-slate-50 flex justify-between items-center text-xs">
             <span class="text-slate-600 font-medium">
@@ -527,7 +569,6 @@
 import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue'
 import { fuelService } from './services/fuelService'
 
-// Path logo stabil tanpa error-loop
 const leftLogoSrc = ref('/logo.jpg')
 const rightLogoSrc = ref('/ag-192.png')
 
@@ -557,15 +598,24 @@ const plateOptions = ['B 1064 CHX', 'B 1440 CQN']
 
 const activeTab = ref('form')
 const loading = ref(false)
+const isScanning = ref(false)
+const scanStatus = ref('')
 const lastOdometer = ref(null)
+
 const previewUrl = ref('')
 const watermarkedBlob = ref(null)
+const rawReceiptCanvas = ref(null)
+
+const odoPreviewUrl = ref('')
+const rawOdoCanvas = ref(null)
+
 const currentClock = ref('')
 const shortClock = ref('')
 const selectedReceiptModal = ref(null)
 let clockTimer = null
 
 const isCameraOpen = ref(false)
+const cameraTarget = ref('receipt')
 const videoElement = ref(null)
 const facingMode = ref('environment')
 let mediaStream = null
@@ -592,9 +642,77 @@ const staticMapPreviewUrl = computed(() => {
   return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${zoom}/${y}/${x}`
 })
 
-const openLiveCamera = async () => {
+// ==================== OCR SCANNER: ODOMETER & STRUK SPBU ====================
+const scanOdometerImage = async (canvasSource) => {
+  if (!window.Tesseract) return
+  try {
+    isScanning.value = true
+    scanStatus.value = 'Membaca KM...'
+    const { data: { text } } = await window.Tesseract.recognize(canvasSource, 'eng', {
+      tessedit_char_whitelist: '0123456789'
+    })
+    const matches = text.match(/\d{4,7}/g)
+    if (matches && matches.length > 0) {
+      const candidates = matches.map((n) => parseInt(n, 10)).filter((n) => !isNaN(n))
+      const prev = lastOdometer.value || 0
+      const validHigher = candidates.filter((n) => n > prev && (prev === 0 || n - prev < 10000))
+      if (validHigher.length > 0) {
+        form.value.odometer_current = validHigher[0]
+      } else {
+        form.value.odometer_current = Math.max(...candidates)
+      }
+    }
+  } catch (err) {
+    console.warn('OCR Odometer:', err)
+  } finally {
+    isScanning.value = false
+    scanStatus.value = ''
+  }
+}
+
+const scanReceiptImage = async (canvasSource) => {
+  if (!window.Tesseract) return
+  try {
+    isScanning.value = true
+    scanStatus.value = 'Membaca Struk...'
+    const { data: { text } } = await window.Tesseract.recognize(canvasSource, 'ind+eng')
+    const upperText = text.toUpperCase()
+
+    if (upperText.includes('PERTAMAX')) form.value.fuel_type = 'Pertamax'
+    else if (upperText.includes('DEXLITE') || upperText.includes('DEX')) form.value.fuel_type = 'Dexlite / Pertamina Dex'
+    else if (upperText.includes('SOLAR') || upperText.includes('BIOSOLAR')) form.value.fuel_type = 'Solar / Biosolar'
+    else if (upperText.includes('PERTALITE')) form.value.fuel_type = 'Pertalite'
+
+    const literMatch = upperText.match(/(?:VOLUME|LITER|LTR|VOL)\s*[:=]?\s*(\d+[.,]\d{1,2})/i)
+      || upperText.match(/(\d+[.,]\d{1,2})\s*(?:LITER|LTR|L\b)/i)
+    if (literMatch) {
+      const parsedLiter = parseFloat(literMatch[1].replace(',', '.'))
+      if (!isNaN(parsedLiter) && parsedLiter > 0 && parsedLiter < 500) {
+        form.value.fuel_liters = parsedLiter
+      }
+    }
+
+    const costMatch = upperText.match(/(?:TOTAL|JUMLAH|HARGA)\s*[:=]?\s*(?:RP\.?\s*)?([\d.,]{4,12})/i)
+      || upperText.match(/RP\.?\s*([\d.,]{4,12})/i)
+    if (costMatch) {
+      const cleanNumber = Number(costMatch[1].replace(/[^\d]/g, ''))
+      if (cleanNumber >= 5000 && cleanNumber <= 50000000) {
+        form.value.total_cost = cleanNumber
+      }
+    }
+  } catch (err) {
+    console.warn('OCR Struk:', err)
+  } finally {
+    isScanning.value = false
+    scanStatus.value = ''
+  }
+}
+
+// ==================== KAMERA & PEMROSESAN GAMBAR ====================
+const openLiveCamera = async (target = 'receipt') => {
   try {
     closeLiveCamera()
+    cameraTarget.value = target
     isCameraOpen.value = true
     await nextTick()
     if (!navigator.mediaDevices?.getUserMedia) {
@@ -621,26 +739,55 @@ const closeLiveCamera = () => {
 
 const switchCameraFacing = async () => {
   facingMode.value = facingMode.value === 'environment' ? 'user' : 'environment'
-  await openLiveCamera()
+  await openLiveCamera(cameraTarget.value)
 }
 
-const renderWatermarkedImage = async (sourceElement, srcWidth, srcHeight) => {
+const elementToResizedCanvas = (sourceElement, srcWidth, srcHeight, maxWidth = 1080) => {
   const canvas = document.createElement('canvas')
-  const maxWidth = 1080
   const scale = Math.min(1, maxWidth / srcWidth)
   canvas.width = Math.round(srcWidth * scale)
   canvas.height = Math.round(srcHeight * scale)
-
   const ctx = canvas.getContext('2d')
   ctx.drawImage(sourceElement, 0, 0, canvas.width, canvas.height)
+  return canvas
+}
 
+const buildFinalEvidenceBlob = async () => {
+  if (!rawReceiptCanvas.value) return null
+
+  const receiptCvs = rawReceiptCanvas.value
+  const odoCvs = rawOdoCanvas.value
   const barHeight = 112
-  ctx.fillStyle = 'rgba(6, 78, 59, 0.92)'
-  ctx.fillRect(0, canvas.height - barHeight, canvas.width, barHeight)
+
+  const finalCanvas = document.createElement('canvas')
+  finalCanvas.width = receiptCvs.width
+
+  let odoScaledHeight = 0
+  if (odoCvs) {
+    odoScaledHeight = Math.min(280, Math.round((odoCvs.height / odoCvs.width) * finalCanvas.width))
+  }
+
+  finalCanvas.height = odoScaledHeight + receiptCvs.height + barHeight
+  const ctx = finalCanvas.getContext('2d')
+
+  if (odoCvs && odoScaledHeight > 0) {
+    ctx.drawImage(odoCvs, 0, 0, finalCanvas.width, odoScaledHeight)
+    ctx.fillStyle = 'rgba(6, 78, 59, 0.85)'
+    ctx.fillRect(10, 10, 230, 26)
+    ctx.fillStyle = '#ffffff'
+    ctx.font = 'bold 13px "Plus Jakarta Sans", sans-serif'
+    ctx.fillText(`ODOMETER: ${form.value.odometer_current || '-'} KM`, 18, 28)
+  }
+
+  ctx.drawImage(receiptCvs, 0, odoScaledHeight, finalCanvas.width, receiptCvs.height)
+
+  const barY = odoScaledHeight + receiptCvs.height
+  ctx.fillStyle = 'rgba(6, 78, 59, 0.94)'
+  ctx.fillRect(0, barY, finalCanvas.width, barHeight)
 
   const mapBoxSize = 88
   const mapX = 14
-  const mapY = canvas.height - barHeight + 12
+  const mapY = barY + 12
 
   ctx.fillStyle = '#0f172a'
   ctx.fillRect(mapX, mapY, mapBoxSize, mapBoxSize)
@@ -680,15 +827,35 @@ const renderWatermarkedImage = async (sourceElement, srcWidth, srcHeight) => {
   ctx.font = '500 13px "Plus Jakarta Sans", sans-serif'
   ctx.fillText(currentClock.value, textX, mapY + 88)
 
-  canvas.toBlob((blob) => {
-    watermarkedBlob.value = blob
-    previewUrl.value = URL.createObjectURL(blob)
-  }, 'image/jpeg', 0.88)
+  return new Promise((resolve) => {
+    finalCanvas.toBlob((blob) => {
+      watermarkedBlob.value = blob
+      previewUrl.value = URL.createObjectURL(blob)
+      resolve(blob)
+    }, 'image/jpeg', 0.88)
+  })
+}
+
+const processCapturedSource = async (sourceEl, w, h, target) => {
+  const cvs = elementToResizedCanvas(sourceEl, w, h)
+  if (target === 'odometer') {
+    rawOdoCanvas.value = cvs
+    odoPreviewUrl.value = cvs.toDataURL('image/jpeg', 0.85)
+    await scanOdometerImage(cvs)
+    if (rawReceiptCanvas.value) await buildFinalEvidenceBlob()
+  } else {
+    rawReceiptCanvas.value = cvs
+    await scanReceiptImage(cvs)
+    await buildFinalEvidenceBlob()
+  }
 }
 
 const captureFromLiveCamera = async () => {
   if (!videoElement.value) return
-  await renderWatermarkedImage(videoElement.value, videoElement.value.videoWidth || 1280, videoElement.value.videoHeight || 720)
+  const target = cameraTarget.value
+  const w = videoElement.value.videoWidth || 1280
+  const h = videoElement.value.videoHeight || 720
+  await processCapturedSource(videoElement.value, w, h, target)
   closeLiveCamera()
 }
 
@@ -698,12 +865,25 @@ const handleUploadFallback = (event) => {
   const reader = new FileReader()
   reader.onload = (e) => {
     const img = new Image()
-    img.onload = async () => await renderWatermarkedImage(img, img.width, img.height)
+    img.onload = async () => await processCapturedSource(img, img.width, img.height, 'receipt')
     img.src = e.target.result
   }
   reader.readAsDataURL(file)
 }
 
+const handleOdoUploadFallback = (event) => {
+  const file = event.target.files[0]
+  if (!file) return
+  const reader = new FileReader()
+  reader.onload = (e) => {
+    const img = new Image()
+    img.onload = async () => await processCapturedSource(img, img.width, img.height, 'odometer')
+    img.src = e.target.result
+  }
+  reader.readAsDataURL(file)
+}
+
+// ==================== AUTH & DATA LOGIC ====================
 const handleLogin = () => {
   loginError.value = ''
   const found = USERS.find(
@@ -830,7 +1010,8 @@ const handleSubmit = async () => {
       loading.value = false
       return
     }
-    const receiptUrl = await fuelService.uploadReceipt(watermarkedBlob.value, cleanPlate)
+    const finalBlob = await buildFinalEvidenceBlob()
+    const receiptUrl = await fuelService.uploadReceipt(finalBlob, cleanPlate)
     await fuelService.submitFuelLog({
       pic_name: form.value.pic_name,
       police_number: cleanPlate,
@@ -847,6 +1028,9 @@ const handleSubmit = async () => {
     form.value.total_cost = null
     previewUrl.value = ''
     watermarkedBlob.value = null
+    rawReceiptCanvas.value = null
+    odoPreviewUrl.value = ''
+    rawOdoCanvas.value = null
     await checkPreviousOdometer()
     if (currentUser.value.role === 'admin') {
       await loadDashboard()
