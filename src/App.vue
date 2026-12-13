@@ -78,13 +78,11 @@
       <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white sticky top-0 z-30 shadow-md border-b border-emerald-800/80">
         <div class="max-w-6xl mx-auto px-3.5 py-2.5 sm:py-3.5">
           <div class="flex items-center justify-between gap-3">
-            <!-- Logo Kiri (Puskesmas Bahagia) -->
             <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-black p-1.5 border-2 border-emerald-500/40 shadow-md flex items-center justify-center overflow-hidden shrink-0">
               <img v-if="leftLogoSrc" :src="leftLogoSrc" @error="handleLogoError('left')" alt="Logo Puskesmas" class="w-full h-full object-contain" />
               <span v-else class="text-xs font-extrabold text-white tracking-wider">PKM</span>
             </div>
 
-            <!-- Tengah: Judul Aplikasi & Status Live -->
             <div class="flex-1 min-w-0 text-center">
               <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-600/40 text-[10px] font-bold tracking-wider uppercase text-amber-300 mb-0.5">
                 <span>{{ currentUser.label }}</span>
@@ -99,14 +97,12 @@
               </p>
             </div>
 
-            <!-- Logo Kanan (AG) -->
             <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-black p-1.5 border-2 border-emerald-500/40 shadow-md flex items-center justify-center overflow-hidden shrink-0">
               <img v-if="rightLogoSrc" :src="rightLogoSrc" @error="handleLogoError('right')" alt="Logo AG" class="w-full h-full object-contain" />
               <span v-else class="text-xs font-extrabold text-white tracking-wider">AG</span>
             </div>
           </div>
 
-          <!-- Baris Kontrol Ringkas di Bawah Logo -->
           <div class="mt-2 pt-2 border-t border-emerald-800/70 flex items-center justify-between gap-2">
             <button
               type="button"
@@ -150,9 +146,7 @@
       <!-- ==================== TAB 1: SINGLE-FRAME DRIVER FORM (AUTO-OCR) ==================== -->
       <main v-if="activeTab === 'form'" class="flex-1 max-w-5xl w-full mx-auto px-3 py-2 sm:p-4 flex flex-col justify-between">
         <form @submit.prevent="handleSubmit" class="flex-1 flex flex-col lg:grid lg:grid-cols-12 gap-2 lg:gap-5 justify-between">
-          <!-- KARTU UTAMA INPUT -->
           <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3 sm:p-5 flex-1 flex flex-col justify-between space-y-2">
-            <!-- Header Form Ringkas -->
             <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
               <div>
                 <h2 class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none">
@@ -216,7 +210,7 @@
               </div>
             </div>
 
-            <!-- 3. Odometer Kini (Auto-Scan Kamera/Galeri) + Jenis BBM -->
+            <!-- 3. Odometer Kini + Jenis BBM -->
             <div class="grid grid-cols-12 gap-2">
               <div class="col-span-7">
                 <div class="flex items-center justify-between mb-1">
@@ -240,7 +234,6 @@
                     />
                     <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[9px] font-bold text-slate-400">KM</span>
                   </div>
-                  <!-- Tombol Foto / Upload Odometer -->
                   <input ref="odoFileInput" type="file" accept="image/*" @change="handleOdoUploadFallback" class="hidden" />
                   <button
                     type="button"
@@ -277,7 +270,6 @@
               </div>
             </div>
 
-            <!-- Badge Mini Preview Foto Odometer jika sudah diambil -->
             <div v-if="odoPreviewUrl" class="flex items-center justify-between gap-2 px-2.5 py-1 bg-slate-900 rounded-xl text-white">
               <div class="flex items-center gap-2 min-w-0">
                 <img :src="odoPreviewUrl" alt="Odometer" class="w-8 h-8 object-cover rounded-lg border border-emerald-500 shrink-0" />
@@ -297,7 +289,7 @@
               Odometer harus lebih besar dari {{ lastOdometer.toLocaleString('id-ID') }} km.
             </div>
 
-            <!-- 4. Volume Liter & Total Biaya (Auto-Terisi dari Foto Struk) -->
+            <!-- 4. Volume Liter & Total Biaya -->
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Volume (Liter)</label>
@@ -322,7 +314,7 @@
               </div>
             </div>
 
-            <!-- 5. Foto Struk SPBU (Auto-Scan Jenis BBM, Liter, Biaya) -->
+            <!-- 5. Foto Struk SPBU -->
             <div>
               <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">
                 4. Foto Struk SPBU + GPS <span class="text-rose-500">*</span>
@@ -347,11 +339,10 @@
                 </button>
               </div>
 
-              <!-- Live Camera Shared (Untuk Odometer maupun Struk SPBU) -->
+              <!-- Live Camera -->
               <div v-if="isCameraOpen" class="rounded-xl overflow-hidden bg-slate-950 border border-emerald-500 shadow-lg">
                 <div class="relative bg-black">
                   <video ref="videoElement" autoplay playsinline muted class="w-full max-h-52 object-cover"></video>
-                  <!-- Guide Box Fokus Angka -->
                   <div class="absolute inset-x-6 top-6 bottom-16 border-2 border-dashed border-amber-400/80 rounded-xl pointer-events-none flex items-start justify-center pt-1">
                     <span class="px-2 py-0.5 rounded bg-slate-950/80 text-[10px] font-bold text-amber-300">
                       {{ cameraTarget === 'odometer' ? 'Arahkan kotak ke angka Kilometer Odometer' : 'Arahkan kotak ke rincian Liter & Total Struk' }}
@@ -376,7 +367,7 @@
                 </div>
               </div>
 
-              <!-- Preview Hasil Foto Struk -->
+              <!-- Preview Hasil Foto -->
               <div v-if="previewUrl && !isCameraOpen" class="flex items-center justify-between gap-2.5 p-1.5 bg-emerald-950 rounded-xl text-white">
                 <div class="flex items-center gap-2 min-w-0">
                   <img :src="previewUrl" alt="Struk" class="w-10 h-10 object-cover rounded-lg border border-emerald-600 shrink-0" />
@@ -434,7 +425,7 @@
         </form>
       </main>
 
-      <!-- ==================== TAB 2: DASHBOARD MONITORING (ADMIN) ==================== -->
+      <!-- ==================== TAB 2: DASHBOARD MONITORING (ADMIN + FITUR EDIT) ==================== -->
       <main v-else-if="activeTab === 'dashboard' && currentUser.role === 'admin'" class="flex-1 max-w-6xl w-full mx-auto p-3.5 sm:p-6 space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -490,7 +481,7 @@
                 <th class="p-3">KM Akhir</th>
                 <th class="p-3">Selisih</th>
                 <th class="p-3">Jeda</th>
-                <th class="p-3 text-center">Bukti</th>
+                <th class="p-3 text-center">Bukti & Aksi</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 text-xs">
@@ -518,6 +509,7 @@
                 <td class="p-3 text-center space-x-1 whitespace-nowrap">
                   <button @click="selectedReceiptModal = item" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold">Struk</button>
                   <a v-if="item.latitude" :href="`https://www.google.com/maps?q=${item.latitude},${item.longitude}`" target="_blank" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 font-bold">Map</a>
+                  <button @click="openEditModal(item)" class="px-2 py-1 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 font-bold">Edit</button>
                   <button @click="handleDelete(item.id)" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 font-bold">Hapus</button>
                 </td>
               </tr>
@@ -559,6 +551,101 @@
               Buka Maps
             </a>
           </div>
+        </div>
+      </div>
+
+      <!-- ==================== MODAL EDIT DATA TRANSAKSI (KHUSUS ADMIN) ==================== -->
+      <div v-if="editingLog" class="fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4" @click.self="editingLog = null">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
+          <div class="px-4 py-3 bg-emerald-950 text-white flex items-center justify-between">
+            <div>
+              <h3 class="font-extrabold text-sm">Edit Data Pengisian BBM</h3>
+              <p class="text-[11px] text-emerald-300">{{ formatDate(editingLog.created_at) }}</p>
+            </div>
+            <button @click="editingLog = null" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold">✕</button>
+          </div>
+
+          <form @submit.prevent="handleUpdateLog" class="p-4 space-y-3">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Nama PIC / Driver</label>
+              <select
+                v-model="editForm.pic_name"
+                required
+                class="w-full px-3 py-2 rounded-xl bg-slate-50 text-slate-900 border border-slate-200 text-xs font-bold focus:bg-white focus:border-emerald-600 outline-none"
+              >
+                <option v-for="pic in picOptions" :key="pic" :value="pic">{{ pic }}</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Nomor Polisi Unit</label>
+              <select
+                v-model="editForm.police_number"
+                required
+                class="w-full px-3 py-2 rounded-xl bg-slate-50 text-slate-900 border border-slate-200 text-xs font-bold focus:bg-white focus:border-emerald-600 outline-none"
+              >
+                <option v-for="plate in plateOptions" :key="plate" :value="plate">{{ plate }}</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">KM Awal</label>
+                <input
+                  v-model.number="editForm.odometer_before"
+                  type="number"
+                  required
+                  min="0"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-50 text-slate-900 border border-slate-200 text-xs font-bold focus:bg-white focus:border-emerald-600 outline-none"
+                />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">KM Akhir</label>
+                <input
+                  v-model.number="editForm.odometer_current"
+                  type="number"
+                  required
+                  min="0"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-50 text-slate-900 border border-slate-200 text-xs font-bold focus:bg-white focus:border-emerald-600 outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs">
+              <span class="font-semibold text-emerald-800">Selisih Jarak Baru:</span>
+              <span class="font-extrabold text-emerald-900">
+                {{ editForm.odometer_before > 0 ? `+${Math.max(0, editForm.odometer_current - editForm.odometer_before).toLocaleString('id-ID')} km` : 'Data Awal' }}
+              </span>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Volume BBM (Liter)</label>
+              <input
+                v-model.number="editForm.fuel_liters"
+                type="number"
+                step="0.01"
+                min="0"
+                class="w-full px-3 py-2 rounded-xl bg-slate-50 text-slate-900 border border-slate-200 text-xs font-bold focus:bg-white focus:border-emerald-600 outline-none"
+              />
+            </div>
+
+            <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
+              <button
+                type="button"
+                @click="editingLog = null"
+                class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition"
+              >
+                Batal
+              </button>
+              <button
+                type="submit"
+                :disabled="isUpdating"
+                class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-300 text-white text-xs font-bold shadow-sm transition"
+              >
+                {{ isUpdating ? 'Menyimpan...' : 'Simpan Perubahan' }}
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </div>
@@ -614,6 +701,16 @@ const shortClock = ref('')
 const selectedReceiptModal = ref(null)
 let clockTimer = null
 
+const editingLog = ref(null)
+const isUpdating = ref(false)
+const editForm = ref({
+  pic_name: '',
+  police_number: '',
+  odometer_before: 0,
+  odometer_current: 0,
+  fuel_liters: 0
+})
+
 const isCameraOpen = ref(false)
 const cameraTarget = ref('receipt')
 const videoElement = ref(null)
@@ -642,7 +739,6 @@ const staticMapPreviewUrl = computed(() => {
   return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${zoom}/${y}/${x}`
 })
 
-// ==================== OCR SCANNER: ODOMETER & STRUK SPBU ====================
 const scanOdometerImage = async (canvasSource) => {
   if (!window.Tesseract) return
   try {
@@ -708,7 +804,6 @@ const scanReceiptImage = async (canvasSource) => {
   }
 }
 
-// ==================== KAMERA & PEMROSESAN GAMBAR ====================
 const openLiveCamera = async (target = 'receipt') => {
   try {
     closeLiveCamera()
@@ -883,7 +978,6 @@ const handleOdoUploadFallback = (event) => {
   reader.readAsDataURL(file)
 }
 
-// ==================== AUTH & DATA LOGIC ====================
 const handleLogin = () => {
   loginError.value = ''
   const found = USERS.find(
@@ -947,6 +1041,44 @@ const loadDashboard = async () => {
     logs.value = await fuelService.getDashboardData()
   } catch (e) {
     console.error(e.message)
+  }
+}
+
+const openEditModal = (item) => {
+  editingLog.value = item
+  editForm.value = {
+    pic_name: item.pic_name,
+    police_number: item.police_number,
+    odometer_before: Number(item.odometer_before) || 0,
+    odometer_current: Number(item.odometer_current) || 0,
+    fuel_liters: Number(item.fuel_liters) || 0
+  }
+}
+
+const handleUpdateLog = async () => {
+  if (!editingLog.value) return
+  if (editForm.value.odometer_before > 0 && editForm.value.odometer_current <= editForm.value.odometer_before) {
+    alert('KM Akhir harus lebih besar dari KM Awal.')
+    return
+  }
+
+  try {
+    isUpdating.value = true
+    await fuelService.updateFuelLog(editingLog.value.id, {
+      pic_name: editForm.value.pic_name,
+      police_number: editForm.value.police_number,
+      odometer_before: editForm.value.odometer_before,
+      odometer_current: editForm.value.odometer_current,
+      fuel_liters: editForm.value.fuel_liters || 0
+    })
+    editingLog.value = null
+    await loadDashboard()
+    await checkPreviousOdometer()
+    alert('Data berhasil diperbarui.')
+  } catch (e) {
+    alert('Gagal memperbarui data: ' + e.message)
+  } finally {
+    isUpdating.value = false
   }
 }
 

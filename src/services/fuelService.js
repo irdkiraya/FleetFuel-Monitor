@@ -48,7 +48,17 @@ export const fuelService = {
     return data[0]
   },
 
-  // 4. Ambil Data Dashboard Analytics dari SQL View
+  // 4. Edit / Perbarui Log Pengisian BBM (Khusus Admin)
+  async updateFuelLog(id, payload) {
+    const { error } = await supabase
+      .from('fuel_logs')
+      .update(payload)
+      .eq('id', id)
+
+    if (error) throw error
+  },
+
+  // 5. Ambil Data Dashboard Analytics dari SQL View
   async getDashboardData() {
     const { data, error } = await supabase
       .from('v_fuel_dashboard')
@@ -58,7 +68,7 @@ export const fuelService = {
     return data || []
   },
 
-  // 5. Hapus Log Pengisian (Khusus Admin)
+  // 6. Hapus Log Pengisian (Khusus Admin)
   async deleteFuelLog(id) {
     const { error } = await supabase
       .from('fuel_logs')
